@@ -19,19 +19,20 @@ public final class BootstrapClass {
     private static Method setHiddenApiExemptions;
 
     static {
-        if (SDK_INT >= Build.VERSION_CODES.P) {
-            try {
-                Method forName = Class.class.getDeclaredMethod("forName", String.class);
-                Method getDeclaredMethod = Class.class.getDeclaredMethod("getDeclaredMethod", String.class, Class[].class);
-
-                Class<?> vmRuntimeClass = (Class<?>) forName.invoke(null, "dalvik.system.VMRuntime");
-                Method getRuntime = (Method) getDeclaredMethod.invoke(vmRuntimeClass, "getRuntime", null);
-                setHiddenApiExemptions = (Method) getDeclaredMethod.invoke(vmRuntimeClass, "setHiddenApiExemptions", new Class[]{String[].class});
-                sVmRuntime = getRuntime.invoke(null);
-            } catch (Exception e) {
-                //Log.w(TAG, "reflect bootstrap failed:", e);
-            }
-        }
+        Log.d("GFZY", "BootstrapClass 类加载触发");
+//        if (SDK_INT >= Build.VERSION_CODES.P) {
+//            try {
+//                Method forName = Class.class.getDeclaredMethod("forName", String.class);
+//                Method getDeclaredMethod = Class.class.getDeclaredMethod("getDeclaredMethod", String.class, Class[].class);
+//
+//                Class<?> vmRuntimeClass = (Class<?>) forName.invoke(null, "dalvik.system.VMRuntime");
+//                Method getRuntime = (Method) getDeclaredMethod.invoke(vmRuntimeClass, "getRuntime", null);
+//                setHiddenApiExemptions = (Method) getDeclaredMethod.invoke(vmRuntimeClass, "setHiddenApiExemptions", new Class[]{String[].class});
+//                sVmRuntime = getRuntime.invoke(null);
+//            } catch (Exception e) {
+//                //Log.w(TAG, "reflect bootstrap failed:", e);
+//            }
+//        }
     }
 
     /**
